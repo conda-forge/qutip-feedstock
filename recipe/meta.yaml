@@ -17,17 +17,18 @@ requirements:
   build:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
-    - cython >=0.29.20                       # [build_platform != target_platform]
-    - numpy                                  # [build_platform != target_platform]
+    - cython >=3.0                       # [build_platform != target_platform]
+    - numpy >= 2.0                                  # [build_platform != target_platform]
+    - ninja
     - {{ compiler('cxx') }}
     - {{ stdlib("c") }}
   host:
     - python
     - pip
-    - setuptools
+    - meson-python >= 0.17
     - numpy {{ numpy }}
-    - cython >=0.29.20
-    - scipy >=1.0
+    - cython >=3.0
+    - scipy >=1.13
     - packaging
   run:
     - python
